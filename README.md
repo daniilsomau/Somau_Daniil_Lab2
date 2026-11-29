@@ -43,5 +43,5 @@
 
 ## Выбор модели 
 
-Выбрана модель Ridge Spline (best_model.joblib)
-На тесте качество: R² = 0.8759, MAE = 4010.35, RMSE = 5777.61
+Выбрана модель FE: Ridge Spline (за м², log)	 (best_model.joblib)
+R2=0.8896|MAE=3763.10|RMSE=5449.92

@@ -137,10 +137,11 @@ def build_correlation_matrix(
 
 
 class PerSqmRegressor(BaseEstimator, RegressorMixin):
-    def __init__(self, regressor, area_col="total_area", cleaner=None):
+    def __init__(self, regressor, area_col="total_area", cleaner=None, use_log=False):
         self.regressor = regressor
         self.area_col = area_col
         self.cleaner = cleaner
+        self.use_log = use_log
 
     def _get_area(self, X, is_fit=False):
         df = pd.DataFrame(X).copy()
@@ -162,13 +163,16 @@ class PerSqmRegressor(BaseEstimator, RegressorMixin):
         area = self._get_area(X, is_fit=True)
         y_arr = np.asarray(y, dtype=float)
         y_per_sqm = y_arr / area
-        self.regressor_ = clone(self.regressor).fit(X, y_per_sqm)
+        target = np.log(y_per_sqm) if self.use_log else y_per_sqm
+        self.regressor_ = clone(self.regressor).fit(X, target)
         return self
 
     def predict(self, X):
         check_is_fitted(self, "regressor_")
         area = self._get_area(X, is_fit=False)
         pred_per_sqm = self.regressor_.predict(X)
+        if self.use_log:
+            pred_per_sqm = np.exp(pred_per_sqm)
         return pred_per_sqm * area
 
 

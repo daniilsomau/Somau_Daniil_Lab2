@@ -1,7 +1,5 @@
 from pathlib import Path
 
-import pandas as pd
-
 RANDOM_STATE = 42
 TARGET = "rent_rub"
 CAT_COLS = [
@@ -87,6 +85,18 @@ BINARY_YES_NO_MAP = {
     "no": 0,
 }
 
+NUM_COLS_WITHOUT_NOISE = [
+    "year_built",
+    "floors_total",
+    "floor",
+    "total_area",
+    "ceiling_height",
+    "balcony",
+    "metro_distance_m",
+    "distance_to_center_km",
+    "photos_count",
+]
+
 FE_NUM_COLS = [
     *NUM_COLS,
     "rooms_num",
@@ -97,7 +107,6 @@ FE_NUM_COLS = [
     "is_last_floor",
     "living_ratio",
     "kitchen_ratio",
-    "other_area",
     "area_per_room",
     "renovation_ord",
     "furniture_ord",
@@ -106,11 +115,6 @@ FE_NUM_COLS = [
     "log_total_area",
     "log_dist_center",
     "log_metro_dist",
-    "log_desc_len",
-    "log_resp_time",
-    "pub_dayofweek",
-    "is_weekend",
-    "pub_month",
 ]
 
 FE_CAT_COLS = [
