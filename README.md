@@ -11,16 +11,22 @@
   ```
   или через `pip`:
   ```bash
+  python -m venv .venv
+  source .venv/bin/activate # Linux
   pip install -r requirements.txt
   ```
 - Запуск Jupyter (из корня репозитория):
   ```bash
   uv run jupyter lab
   ```
+- Запуск inference.py
+  ```bash
+  python inference.py --test_path data/interim/test.csv
+  ```
 
 ## Порядок запуска ноутбуков
 
-1. `notebooks/01_preparation.ipynb`
+1. `notebooks/01_preprocessing.ipynb`
 2. `notebooks/02_feature_engineering.ipynb`
 3. `notebooks/03_modeling.ipynb`
 
@@ -45,3 +51,7 @@
 
 Выбрана модель FE: Ridge Spline (за м², log)	 (best_model.joblib)
 R2=0.8896|MAE=3763.10|RMSE=5449.92
+
+## Использование ИИ
+
+Я использовал ИИ для проверки гипотез, рефакторинга и оформления текста
