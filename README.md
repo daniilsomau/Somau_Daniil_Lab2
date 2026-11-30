@@ -4,16 +4,10 @@
 
 ## Запуск
 
-- Python: 3.14 (менеджер пакетов `uv` или `pip`)
+- Python: 3.14 (менеджер пакетов `uv`)
 - Установка зависимостей:
   ```bash
   uv sync
-  ```
-  или через `pip`:
-  ```bash
-  python -m venv .venv
-  source .venv/bin/activate # Linux
-  pip install -r requirements.txt
   ```
 - Запуск Jupyter (из корня репозитория):
   ```bash
